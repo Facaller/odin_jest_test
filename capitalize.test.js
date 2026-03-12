@@ -1,4 +1,4 @@
-import { capitalize } from "./functions";
+import { capitalize } from "./capitalize";
 
 test('capitalizes first letter', () => {
     expect(capitalize('string')).toBe('String')
@@ -13,5 +13,5 @@ test('capitalize single letter', () => {
 });
 
 test('empty string should throw error', () => {
-    expect(capitalize('')).toThrow()
+    expect(() => capitalize('')).toThrow(Error)
 });
