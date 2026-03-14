@@ -1,10 +1,10 @@
-function reverseString (string) {
-    let reversedString = '';
-    const reverseArray = [];
-    for (let i = string.length -1; i >= 0; i--) {
-        reverseArray.push(string.charAt(i));
+export function reverseString (string) {
+    if (typeof string !== 'string') {
+        throw new Error('Input must be a string')
     }
-    return reversedString = reverseArray.join('');
+    let reversedString = '';
+    for (let i = string.length -1; i >= 0; i--) {
+        reversedString += string[i];
+    }
+    return reversedString
 }
-
-console.log(reverseString('Please'));
