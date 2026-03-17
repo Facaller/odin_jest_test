@@ -1,143 +1,114 @@
-Why keeping it simple is better here
+1. You’re looping over the wrong thing
 
-For this project the learning objectives are typically:
-
-Writing pure functions
-
-Practicing string manipulation
-
-Understanding edge cases
-
-Writing Jest tests
-
-Adding a configurable alphabet introduces extra complexity like:
-
-validating the alphabet
-
-handling duplicates
-
-deciding whether uppercase/lowercase are separate alphabets
-
-handling characters not in the alphabet
-
-All of that distracts from the actual goal.
-
-A simple internal English alphabet is completely acceptable and expected for this assignment.
-
-Recommended mental approach
-
-Think of the algorithm as a sequence of small steps.
-
-1. Process the string character-by-character
-
-Your function should examine each character individually.
-
-So conceptually:
-
-Take the input string
-
-Transform each character
-
-Combine them back into a string
-
-2. Determine if the character should be shifted
+Right now your loop is set up to iterate over the alphabet, but your goal is to transform the input string.
 
 Ask yourself:
 
-Is it a letter?
+“What am I trying to process?”
 
-Is it uppercase or lowercase?
+It’s not the alphabet — it’s each character in the string.
 
-Most implementations:
+So your loop should conceptually go:
 
-shift letters
+“For each character in the input string…”
 
-leave punctuation and spaces unchanged
+The alphabet is just a reference tool, not the thing you iterate over.
 
-Example idea:
+2. Your overall plan is solid (with one tweak)
 
-"Hello, World!"
+What you described is mostly correct:
 
-The comma and exclamation mark stay the same.
+Split the string (or just iterate through it)
 
-3. Convert the letter into a position
+Match each character to a position in the alphabet
 
-Once you know a character is a letter:
+Shift it using the key
 
-Think of the alphabet as:
+Add the new character to your result
 
-a b c d ... z
-0 1 2 3 ... 25
+The tweak is this:
 
-You need to find where the letter lives in that range.
+👉 You don’t actually need to “match each alphabet letter to each string character” by looping both.
 
-4. Apply the shift
+Instead, think:
 
-Then conceptually:
+“Given a character, how do I find its position in the alphabet?”
 
-new_position = current_position + key
+That’s a lookup, not a nested loop.
 
-But you must wrap if you go past the end.
+3. Think in terms of positions, not letters
 
-5. Wrap around the alphabet
+A cleaner mental model:
 
-This is the important concept:
+Take a character like 'h'
 
-Your positions must always stay within 0–25.
+Figure out its position (e.g. 7)
 
-So when the shift goes beyond the end, it loops back to the beginning.
+Apply the shift → new position
 
-Example:
+Convert that position back into a letter
 
-z + 1 → a
-y + 3 → b
+So you're moving:
+character → position → new position → character
 
-This is handled mathematically with modulo arithmetic.
+4. Important: your result variable
 
-6. Convert the new position back to a letter
+You currently have:
 
-Once you have the shifted position, you convert it back into a character and append it to your result.
+stringCipher = ''
 
-A useful edge case to think about
+Good instinct — but remember:
 
-Your tests will likely include negative shifts.
+You’ll need to build this up step-by-step
 
-Example:
+Each loop iteration should add one character to it
 
-key = -1
-b → a
-a → z
+5. Don’t forget non-letter characters (for later)
 
-So your wrap-around logic needs to work in both directions.
+You said you just want it working for now, which is fine. But keep this in mind:
 
-What your function conceptually does
-for each character in string:
-    if it's a letter:
-        find its alphabet position
-        shift by key
-        wrap around alphabet
-        convert back to letter
-    else:
-        keep character unchanged
-One final hint (important for Jest tests)
+Eventually you’ll need to decide:
 
-Most Odin solutions also ensure that:
+What happens to spaces?
 
-uppercase stays uppercase
+What happens to punctuation?
 
-lowercase stays lowercase
+Most solutions:
 
-Example:
+Leave them unchanged
 
-ceasarCipher("Hello", 1)
-→ "Ifmmp"
+6. One subtle trap to watch for
 
-✅ My recommendation for this project:
+When you shift:
 
-Keep the function signature exactly as you have it:
+What happens if you go past 'z'?
 
-ceasarCipher(string, key)
+Your logic needs to wrap around, not break.
 
-Use a fixed English alphabet internally.
+So mentally:
 
-That keeps the implementation focused and the tests easier to write.
+The alphabet is circular, not linear
+
+7. Your plan in a slightly sharper form
+
+What you should be thinking:
+
+Loop through the string
+
+For each character:
+
+If it’s a letter:
+
+Find its position
+
+Shift it
+
+Wrap it
+
+Convert back to a letter
+
+Otherwise:
+
+Keep it as-is
+
+Build up the final string
