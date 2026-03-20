@@ -5,9 +5,12 @@ function ceasarCipher (string, key) {
 
     for (let i = 0; i < string.length; i++) {
         index = alphabet.indexOf(string[i]) + key;
+        if (index > alphabet.length -1) {
+            index %= alphabet.length
+        }
         stringCipher += alphabet[index];
     }
     return stringCipher
 }
 
-console.log(ceasarCipher('hello', 1))
+console.log(ceasarCipher('xyz', 3))

@@ -1,114 +1,103 @@
-1. You’re looping over the wrong thing
+Now, let’s probe your logic a bit
 
-Right now your loop is set up to iterate over the alphabet, but your goal is to transform the input string.
+Look at this condition:
+
+if (index > alphabet.length -1) {
+    index %= alphabet.length
+}
 
 Ask yourself:
 
-“What am I trying to process?”
+1. When does wrapping happen?
 
-It’s not the alphabet — it’s each character in the string.
+Only when index > 25
 
-So your loop should conceptually go:
+2. What about this case?
+ceasarCipher('a', -1)
 
-“For each character in the input string…”
+Walk it through manually:
 
-The alphabet is just a reference tool, not the thing you iterate over.
+'a' → index 0
 
-2. Your overall plan is solid (with one tweak)
+0 + (-1) → -1
 
-What you described is mostly correct:
+Now ask:
 
-Split the string (or just iterate through it)
+Does your if condition run?
 
-Match each character to a position in the alphabet
+⚠️ Hidden issue #1: Negative values
 
-Shift it using the key
+Right now:
 
-Add the new character to your result
+Your code handles overflow (too big) ✅
 
-The tweak is this:
+But not underflow (negative) ❌
 
-👉 You don’t actually need to “match each alphabet letter to each string character” by looping both.
+⚠️ Hidden issue #2 (more subtle)
 
-Instead, think:
+Even for positive numbers:
 
-“Given a character, how do I find its position in the alphabet?”
+Why only apply % sometimes?
 
-That’s a lookup, not a nested loop.
+Think about this:
 
-3. Think in terms of positions, not letters
+% already keeps numbers in range
 
-A cleaner mental model:
+So do you actually need the if at all?
 
-Take a character like 'h'
+🔍 Thought experiment
 
-Figure out its position (e.g. 7)
+What happens if you always do:
 
-Apply the shift → new position
+index = (something) % 26
 
-Convert that position back into a letter
+Does that:
 
-So you're moving:
-character → position → new position → character
+Break anything?
 
-4. Important: your result variable
+Or simplify your logic?
 
-You currently have:
+⚠️ The “gotcha” with JavaScript
 
-stringCipher = ''
+You already touched it earlier, but now it matters:
 
-Good instinct — but remember:
+-1 % 26 === ?
 
-You’ll need to build this up step-by-step
+It’s not what most people expect.
 
-Each loop iteration should add one character to it
+So the real question becomes:
 
-5. Don’t forget non-letter characters (for later)
+How do you force a negative result back into the 0–25 range?
 
-You said you just want it working for now, which is fine. But keep this in mind:
+🧭 Your next step (perfect TDD move)
 
-Eventually you’ll need to decide:
+Write failing tests for:
 
-What happens to spaces?
+ceasarCipher('a', -1)   // should wrap to 'z'
+ceasarCipher('abc', -3)
 
-What happens to punctuation?
+Then adjust your formula so:
 
-Most solutions:
+It works for both positive and negative keys
 
-Leave them unchanged
+Without needing conditionals if possible
 
-6. One subtle trap to watch for
+💬 One small design question (for later)
 
-When you shift:
+Right now you're doing:
 
-What happens if you go past 'z'?
+alphabet.indexOf(string[i])
 
-Your logic needs to wrap around, not break.
+Ask yourself (don’t change it yet):
 
-So mentally:
+What happens if the character isn’t in the alphabet?
 
-The alphabet is circular, not linear
+Examples:
 
-7. Your plan in a slightly sharper form
+'H'
 
-What you should be thinking:
+'!'
 
-Loop through the string
+' '
 
-For each character:
-
-If it’s a letter:
-
-Find its position
-
-Shift it
-
-Wrap it
-
-Convert back to a letter
-
-Otherwise:
-
-Keep it as-is
-
-Build up the final string
+That’s your next layer after wrapping 😉
