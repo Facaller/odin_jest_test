@@ -1,13 +1,17 @@
-function ceasarCipher (string, key) {
+export function ceasarCipher (string, key) {
     const alphabet = 'abcdefghijklmnopqrstuvwxyz'.split('');
     let stringCipher = '';
     const keyVal = key % alphabet.length;
-    let index = 0;
-//transform inside the loop, don't create separate function
+
     for (let i = 0; i < string.length; i++) {
-        index = alphabet.indexOf(string[i]) + keyVal;
+        let index = alphabet.indexOf(string[i].toLowerCase()) + keyVal;
         index = (index + alphabet.length) % alphabet.length
-        stringCipher += alphabet[index];
+        
+        let finalChar = string[i] === string[i].toUpperCase()
+            ? alphabet[index].toUpperCase()
+            : alphabet[index];
+
+        stringCipher += finalChar;
     }
     return stringCipher
 }
