@@ -15,3 +15,7 @@ test('check negative wrapping', () => {
 test('case preservation', () => {
     expect(ceasarCipher('HeLLo', 3)).toBe('KhOOr')
 });
+
+test('test punctuation', () => {
+    expect(ceasarCipher('Hello, World!', 3)).toBe('Khoor, Zruog!')
+});
