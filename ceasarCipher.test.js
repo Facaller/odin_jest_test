@@ -16,6 +16,6 @@ test('case preservation', () => {
     expect(ceasarCipher('HeLLo', 3)).toBe('KhOOr')
 });
 
-test('test punctuation', () => {
-    expect(ceasarCipher('Hello, World!', 3)).toBe('Khoor, Zruog!')
+test('test punctuation & numbers', () => {
+    expect(ceasarCipher('Hello, World!123', 3)).toBe('Khoor, Zruog!123')
 });
