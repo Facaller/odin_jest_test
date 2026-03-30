@@ -1,11 +1,17 @@
 export function analyzeArray (numArray) {
-    const analyzedArray = {};
-    
-    analyzedArray.average = arrayAverage(numArray);
-    analyzedArray.min     = arrayMin(numArray);
-    analyzedArray.max     = arrayMax(numArray);
-    analyzedArray.length  = arrayLength(numArray);
-    
+    if (!Array.isArray(numArray)) throw new NonArrayError('Must pass array');
+    if (numArray.length === 0) throw new EmptyArrayError('Array cannot be empty');
+    if (!numArray.every(n => typeof n === 'number'
+        && !Number.isNaN(n))) {
+            throw new InvalidEntryError('Array must have valid numbers');
+        }
+
+    const analyzedArray = {
+        average: arrayAverage(numArray),
+        min:     arrayMin(numArray),
+        max:     arrayMax(numArray),
+        length:  arrayLength(numArray)
+    };
     return analyzedArray;
 }
 
@@ -30,4 +36,4 @@ function arrayLength (numArray) {
     return numArray.length
 }
 
-console.log(analyzeArray([1,8,3,4,2,6]))
+console.log(analyzeArray([1,-2,3,-4,5,-6,7,8]))

@@ -23,6 +23,29 @@ test('tests array with single element', () =>{
     })
 });
 
-test('', () =>{
+test('tests array with negative elements', () =>{
+    expect(analyzeArray([1,-2,3,-4,5,-6,7,8])).toEqual({
+        average: 1.5,
+        min: -6,
+        max: 8,
+        length: 8
+    })
+});
 
+test('Invalid entry error', () => {
+    expect(() => {
+        analyzeArray(null)
+    }).toThrow(NonArrayError);
+});
+
+test('Empty array', () => {
+    expect(() => {
+        analyzeArray([])
+    }).toThrow(EmptyArrayError);
+});
+
+test('Invalid array values', () => {
+    expect(() => {
+        analyzeArray([1,3,'asdas',23,null])
+    }).toThrow(InvalidEntryError);
 });
