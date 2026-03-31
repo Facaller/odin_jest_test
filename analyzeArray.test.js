@@ -35,17 +35,17 @@ test('tests array with negative elements', () =>{
 test('Invalid entry error', () => {
     expect(() => {
         analyzeArray(null)
-    }).toThrow(NonArrayError);
+    }).toThrow(new Error('Must pass array'));
 });
 
 test('Empty array', () => {
     expect(() => {
         analyzeArray([])
-    }).toThrow(EmptyArrayError);
+    }).toThrow(new Error('Array cannot be empty'));
 });
 
 test('Invalid array values', () => {
     expect(() => {
         analyzeArray([1,3,'asdas',23,null])
-    }).toThrow(InvalidEntryError);
+    }).toThrow(new Error('Array must have valid numbers'));
 });

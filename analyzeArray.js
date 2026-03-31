@@ -1,9 +1,9 @@
 export function analyzeArray (numArray) {
-    if (!Array.isArray(numArray)) throw new NonArrayError('Must pass array');
-    if (numArray.length === 0) throw new EmptyArrayError('Array cannot be empty');
+    if (!Array.isArray(numArray)) throw new Error('Must pass array');
+    if (numArray.length === 0) throw new Error('Array cannot be empty');
     if (!numArray.every(n => typeof n === 'number'
         && !Number.isNaN(n))) {
-            throw new InvalidEntryError('Array must have valid numbers');
+            throw new Error('Array must have valid numbers');
         }
 
     const analyzedArray = {
